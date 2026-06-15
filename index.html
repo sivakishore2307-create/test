@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Will You Be My Girlfriend? ❤️</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #ff6b81, #ff8fa3, #ffc2d1);
+      }
+
+      .container {
+        text-align: center;
+        color: white;
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 3rem;
+        margin-bottom: 15px;
+      }
+
+      .subtitle {
+        font-size: 1.2rem;
+        margin-bottom: 40px;
+        opacity: 0.9;
+      }
+
+      .buttons {
+        position: relative;
+        width: 500px;
+        height: 200px;
+        margin: auto;
+      }
+
+      button {
+        padding: 15px 35px;
+        font-size: 1.1rem;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      #yesBtn {
+        background: white;
+        color: #ff4d6d;
+        font-weight: bold;
+        width: 200px;
+        transition: opacity 0.4s ease;
+      }
+
+      #noBtn {
+        position: absolute;
+        left: 350px;
+        top: 0;
+        background: #333;
+        color: white;
+        transition:
+          left 0.2s ease,
+          top 0.2s ease;
+      }
+
+      .success {
+        display: none;
+        text-align: center;
+        color: white;
+        max-width: 800px;
+        padding: 20px;
+      }
+
+      .success h1 {
+        font-size: 4rem;
+        margin-bottom: 20px;
+      }
+
+      .message {
+        font-size: 1.4rem;
+        line-height: 1.8;
+      }
+
+      .heart {
+        position: absolute;
+        color: white;
+        font-size: 24px;
+        animation: floatUp 5s linear forwards;
+      }
+
+      @keyframes floatUp {
+        from {
+          transform: translateY(0);
+          opacity: 1;
+        }
+        to {
+          transform: translateY(-100vh);
+          opacity: 0;
+        }
+      }
+
+      @media (max-width: 600px) {
+        h1 {
+          font-size: 2rem;
+        }
+
+        #yesBtn {
+          width: 220px;
+          font-size: 1rem;
+        }
+
+        .buttons {
+          width: 300px;
+        }
+
+        .success h1 {
+          font-size: 2.4rem;
+        }
+
+        .message {
+          font-size: 1.1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container" id="proposal">
+      <h1>❤️ Haritha! Will You marry me? ❤️</h1>
+      <p class="subtitle">I have a very important question for you...</p>
+
+      <div class="buttons">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No 🙈</button>
+      </div>
+    </div>
+
+    <div class="success" id="success">
+      <h1>❤️ SHE SAID YES ❤️</h1>
+
+      <div class="message">
+        <p id="typewriter"></p>
+      </div>
+    </div>
+
+    <script>
+      const noBtn = document.getElementById("noBtn");
+      const yesBtn = document.getElementById("yesBtn");
+
+      const messages = [
+        "Yes 💖",
+        "Please? 🥺",
+        "Pretty Please? ❤️",
+        "Don't Be Shy 😊",
+        "Give Me A Chance 💕",
+        "You're Amazing 😍",
+        "Just Click Yes ❤️",
+        "I Promise 😇",
+        "You Can't Escape 😂",
+        "YES ❤️",
+      ];
+
+      let messageIndex = 0;
+      let lastTextChange = 0;
+
+      // Smooth text updates
+      function updateYesText() {
+        const now = Date.now();
+
+        if (now - lastTextChange < 800) return;
+
+        lastTextChange = now;
+
+        yesBtn.style.opacity = "0";
+
+        setTimeout(() => {
+          messageIndex = (messageIndex + 1) % messages.length;
+
+          yesBtn.textContent = messages[messageIndex];
+
+          yesBtn.style.opacity = "1";
+        }, 200);
+      }
+
+      // Move NO button
+      function moveButton() {
+        const margin = 30;
+
+        const maxX = window.innerWidth - noBtn.offsetWidth - margin;
+
+        const maxY = window.innerHeight - noBtn.offsetHeight - margin;
+
+        const randomX = margin + Math.random() * (maxX - margin);
+
+        const randomY = margin + Math.random() * (maxY - margin);
+
+        noBtn.style.position = "fixed";
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+
+        updateYesText();
+      }
+
+      // Escape when cursor gets close
+      document.addEventListener("mousemove", (e) => {
+        const rect = noBtn.getBoundingClientRect();
+
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+
+        const distance = Math.hypot(e.clientX - centerX, e.clientY - centerY);
+
+        if (distance < 140) {
+          moveButton();
+        }
+      });
+
+      // Mobile support
+      noBtn.addEventListener("touchstart", (e) => {
+        e.preventDefault();
+        moveButton();
+      });
+
+      // YES click
+      yesBtn.addEventListener("click", () => {
+        document.getElementById("proposal").style.display = "none";
+        document.getElementById("success").style.display = "block";
+
+        createHearts();
+
+        const text = `Hey Beautiful ❤️,
+
+You just made my day, my week,
+and probably my entire year. 😊
+
+This isn't about flirting—
+it's just my way of showing my effort
+and how much you mean to me. ❤️
+
+By the way, when will we meet? 😊
+
+Love,
+Siva ❤️`;
+
+        let i = 0;
+
+        function typeWriter() {
+          if (i < text.length) {
+            document.getElementById("typewriter").innerHTML += text.charAt(i);
+
+            i++;
+
+            setTimeout(typeWriter, 45);
+          }
+        }
+
+        typeWriter();
+      });
+
+      // Floating hearts
+      function createHearts() {
+        setInterval(() => {
+          const heart = document.createElement("div");
+
+          heart.classList.add("heart");
+          heart.innerHTML = "❤️";
+
+          heart.style.left = Math.random() * window.innerWidth + "px";
+
+          heart.style.bottom = "-20px";
+
+          document.body.appendChild(heart);
+
+          setTimeout(() => heart.remove(), 5000);
+        }, 250);
+      }
+    </script>
+  </body>
+</html>
